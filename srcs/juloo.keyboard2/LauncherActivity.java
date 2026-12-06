@@ -103,6 +103,11 @@ public class LauncherActivity extends Activity implements Handler.Callback
     startActivity(new Intent(this, DictionariesActivity.class));
   }
 
+  public void launch_job_answers_activity(View v)
+  {
+    startActivity(new Intent(this, JobAnswersActivity.class));
+  }
+
   Animatable find_anim(int id)
   {
     ImageView img = (ImageView)findViewById(id);

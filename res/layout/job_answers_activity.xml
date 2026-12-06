@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true">
+  <TextView style="@style/paragraph" android:text="@string/job_answers_description"/>
+  <Button style="@style/paragraph" android:layout_width="wrap_content" android:text="@string/job_answers_add" android:onClick="add_answer"/>
+  <ListView android:id="@+id/job_answers_list" android:layout_width="fill_parent" android:layout_height="0dp" android:layout_weight="1"/>
+</LinearLayout>

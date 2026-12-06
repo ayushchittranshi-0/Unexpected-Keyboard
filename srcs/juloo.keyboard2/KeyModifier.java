@@ -114,6 +114,11 @@ public final class KeyModifier
             return KeyValue.VOICE_TYPING_CHOOSER;
         }
         break;
+      case Editing:
+        // Long press on the space bar opens the job answers pane.
+        if (k.getEditing() == KeyValue.Editing.SPACE_BAR)
+          return KeyValue.SWITCH_JOB_ANSWERS;
+        break;
     }
     return k;
   }

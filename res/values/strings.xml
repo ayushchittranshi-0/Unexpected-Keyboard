@@ -151,6 +151,17 @@
     <string name="key_descr_gesture">Gesture</string>
     <string name="clipboard_history_heading">Recently copied text</string>
     <string name="clipboard_pin_heading">Pinned</string>
+    <string name="job_answers_heading">Job answers</string>
+    <string name="job_answers_edit">Edit</string>
+    <string name="job_answers_empty">No saved answers yet. Tap Edit to add some.</string>
+    <string name="job_answers_description">Saved answers for job applications. Hold the space bar to open them on the keyboard, then tap an answer to type it. Tap an answer below to edit or delete it.</string>
+    <string name="job_answers_add">Add answer</string>
+    <string name="job_answers_edit_title">Edit answer</string>
+    <string name="job_answers_label_hint">Label (for example: Salary)</string>
+    <string name="job_answers_text_hint">Answer</string>
+    <string name="job_answers_save">Save</string>
+    <string name="job_answers_delete">Delete</string>
+    <string name="launcher_button_job_answers">Edit job answers</string>
     <string name="clipboard_remove_confirm">Remove this clipboard item?</string>
     <string name="clipboard_remove_confirmed">Yes</string>
     <string name="toast_no_voice_input">No voice typing app installed</string>

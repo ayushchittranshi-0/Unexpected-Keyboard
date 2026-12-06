@@ -50,6 +50,9 @@ public class Keyboard2 extends InputMethodService
   private Dictionaries _dictionaries;
   private ViewGroup _emojiPane = null;
   private ViewGroup _clipboard_pane = null;
+  private ViewGroup _job_pane = null;
+  /** The view last passed to [setInputView]. */
+  private View _current_input_view = null;
   private Handler _handler;
 
   private Config _config;
@@ -233,6 +236,7 @@ public class Keyboard2 extends InputMethodService
       create_keyboard_view();
       _emojiPane = null;
       _clipboard_pane = null;
+      _job_pane = null;
       setInputView(_keyboard_container_view);
     }
     // Set keyboard background opacity
@@ -283,8 +287,41 @@ public class Keyboard2 extends InputMethodService
     if (parent != null && parent instanceof ViewGroup)
       ((ViewGroup)parent).removeView(v);
     super.setInputView(v);
+    _current_input_view = v;
     updateSoftInputWindowLayoutParams();
     v.requestApplyInsets();
+  }
+
+  /** Whether the job answers pane is currently shown. */
+  boolean job_pane_shown()
+  {
+    return _job_pane != null && _current_input_view == _job_pane
+      && isInputViewShown();
+  }
+
+  /** The back button returns from the job answers pane to the keyboard
+      instead of hiding the keyboard. */
+  @Override
+  public boolean onKeyDown(int keyCode, KeyEvent event)
+  {
+    if (keyCode == KeyEvent.KEYCODE_BACK && job_pane_shown())
+    {
+      event.startTracking();
+      return true;
+    }
+    return super.onKeyDown(keyCode, event);
+  }
+
+  @Override
+  public boolean onKeyUp(int keyCode, KeyEvent event)
+  {
+    if (keyCode == KeyEvent.KEYCODE_BACK && job_pane_shown())
+    {
+      if (event.isTracking() && !event.isCanceled())
+        setInputView(_keyboard_container_view);
+      return true;
+    }
+    return super.onKeyUp(keyCode, event);
   }
 
   @Override
@@ -417,6 +454,12 @@ public class Keyboard2 extends InputMethodService
     launch_dictionaries_activity();
   }
 
+  /** Called from [onClick] attributes. */
+  public void launch_job_answers_activity(View v)
+  {
+    start_activity(JobAnswersActivity.class);
+  }
+
   void start_activity(Class cls)
   {
     Intent intent = new Intent(this, cls);
@@ -457,8 +500,18 @@ public class Keyboard2 extends InputMethodService
           setInputView(_clipboard_pane);
           break;
 
+        case SWITCH_JOB_ANSWERS:
+          if (_job_pane == null)
+            _job_pane = (ViewGroup)inflate_view(R.layout.job_pane);
+          int count = ((JobAnswersView)_job_pane.findViewById(R.id.job_answers_view)).refresh();
+          _job_pane.findViewById(R.id.job_answers_empty)
+            .setVisibility(count == 0 ? View.VISIBLE : View.GONE);
+          setInputView(_job_pane);
+          break;
+
         case SWITCH_BACK_EMOJI:
         case SWITCH_BACK_CLIPBOARD:
+        case SWITCH_BACK_JOB_ANSWERS:
           setInputView(_keyboard_container_view);
           break;
 

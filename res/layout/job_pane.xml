@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="?attr/colorKeyboard" android:hardwareAccelerated="false">
+  <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+    <TextView android:text="@string/job_answers_heading" style="@style/clipboardHeading" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/>
+    <TextView android:text="@string/job_answers_edit" style="@style/clipboardHeading" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="8dp" android:onClick="launch_job_answers_activity"/>
+  </LinearLayout>
+  <ScrollView android:layout_width="fill_parent" android:layout_height="@dimen/clipboard_view_height">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+      <TextView android:id="@+id/job_answers_empty" android:text="@string/job_answers_empty" style="@style/clipboardEntry"/>
+      <juloo.keyboard2.JobAnswersView android:id="@+id/job_answers_view" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:divider="?attr/clipboard_divider_color" android:dividerHeight="?attr/clipboard_divider_height"/>
+    </LinearLayout>
+  </ScrollView>
+  <juloo.keyboard2.Keyboard2View layout="@xml/job_bottom_row" android:layout_width="fill_parent" android:layout_height="wrap_content" android:background="?attr/colorKeyboard"/>
+</LinearLayout>

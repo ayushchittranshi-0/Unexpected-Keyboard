@@ -14,6 +14,8 @@ public final class KeyValue implements Comparable<KeyValue>
     SWITCH_BACK_EMOJI,
     SWITCH_CLIPBOARD,
     SWITCH_BACK_CLIPBOARD,
+    SWITCH_JOB_ANSWERS,
+    SWITCH_BACK_JOB_ANSWERS,
     CHANGE_METHOD_PICKER,
     CHANGE_METHOD_PREV,
     CHANGE_METHOD_NEXT,
@@ -544,6 +546,7 @@ public final class KeyValue implements Comparable<KeyValue>
   public static final KeyValue CHANGE_METHOD_PREV = eventKey(0xE009, Event.CHANGE_METHOD_PREV, FLAG_SMALLER_FONT);
   public static final KeyValue CHANGE_METHOD_NEXT = eventKey(0xE009, Event.CHANGE_METHOD_NEXT, FLAG_SMALLER_FONT);
   public static final KeyValue VOICE_TYPING_CHOOSER = eventKey(0xE015, Event.SWITCH_VOICE_TYPING_CHOOSER, FLAG_SMALLER_FONT);
+  public static final KeyValue SWITCH_JOB_ANSWERS = eventKey("Job", Event.SWITCH_JOB_ANSWERS, FLAG_SMALLER_FONT);
   public static final KeyValue COMPOSE_CANCEL = placeholderKey(0xE01A, Placeholder.COMPOSE_CANCEL, FLAG_SECONDARY);
 
   public static KeyValue getSpecialKeyByName(String name)
@@ -647,6 +650,8 @@ public final class KeyValue implements Comparable<KeyValue>
       case "switch_back_emoji": return eventKey("ABC", Event.SWITCH_BACK_EMOJI, 0);
       case "switch_clipboard": return eventKey(0xE017, Event.SWITCH_CLIPBOARD, 0);
       case "switch_back_clipboard": return eventKey("ABC", Event.SWITCH_BACK_CLIPBOARD, 0);
+      case "switch_job_answers": return SWITCH_JOB_ANSWERS;
+      case "switch_back_job_answers": return eventKey("ABC", Event.SWITCH_BACK_JOB_ANSWERS, 0);
       case "switch_forward": return eventKey(0xE013, Event.SWITCH_FORWARD, FLAG_SMALLER_FONT);
       case "switch_backward": return eventKey(0xE014, Event.SWITCH_BACKWARD, FLAG_SMALLER_FONT);
       case "switch_greekmath": return eventKey("πλ∇¬", Event.SWITCH_GREEKMATH, FLAG_SMALLER_FONT);
